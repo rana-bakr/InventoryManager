@@ -1,4 +1,16 @@
 # Inventory Manager
+# Inventory Manager
+
+## Project Screenshots
+
+### Dashboard
+![Dashboard](Screenshots/Dashboard.png)
+
+### Products Search & Pagination
+![Products Search](Screenshots/Products-Search.png)
+
+### AJAX Validation
+![AJAX Validation](Screenshots/AJAX-Validation.png)
 
 An ASP.NET Core MVC inventory management application built with .NET 9, Entity Framework Core Code First, SQL Server, Razor Views, Bootstrap 5, and Fetch API.
 
