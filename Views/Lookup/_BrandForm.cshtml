@@ -1,0 +1,7 @@
+@model Brand
+<form id="lookup-form" onsubmit="return submitLookup(event,'brands','SaveBrand')">
+<div class="modal-header"><h5 class="modal-title">@(Model.Id==0?"Create brand":"Edit brand")</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+<div class="modal-body">@Html.AntiForgeryToken()<input type="hidden" name="Id" value="@Model.Id" />
+<div class="mb-3"><label class="form-label">Name</label><input name="Name" class="form-control" maxlength="80" required value="@Model.Name" /><span class="text-danger field-error" data-field="Name"></span></div>
+<div class="mb-3"><label class="form-label">Description</label><textarea name="Description" class="form-control" maxlength="250">@Model.Description</textarea><span class="text-danger field-error" data-field="Description"></span></div><div class="text-danger" id="form-error"></div></div>
+<div class="modal-footer"><button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button><button class="btn btn-primary" type="submit">Save brand</button></div></form>

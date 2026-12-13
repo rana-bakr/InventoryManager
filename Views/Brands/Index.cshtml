@@ -1,0 +1,8 @@
+@{ ViewData["Title"] = "Brands"; }
+<div class="page-heading"><div><div class="eyebrow">CATALOG SETTINGS</div><h1>Brands</h1><p class="text-secondary">Manage brands without reloading the page.</p></div><button class="btn btn-primary" onclick="openLookupForm('brands', null, 'Create')">＋ Add brand</button></div>
+<div class="content-card"><form class="d-none">@Html.AntiForgeryToken()</form>
+<form id="lookup-search" class="filter-bar" onsubmit="return searchLookup(event, 'brands')"><input id="lookup-query" class="form-control" placeholder="Search by name..." /><button class="btn btn-primary">Search</button><button type="button" class="btn btn-light" onclick="resetLookup('brands')">Reset</button></form>
+<div id="lookup-list" data-type="brands"><div class="text-secondary py-4 text-center">Loading...</div></div>
+</div>
+<div class="modal fade" id="lookupModal" tabindex="-1"><div class="modal-dialog"><div class="modal-content"><div id="lookup-modal-content"></div></div></div></div>
+@section Scripts { <script src="~/js/lookups.js"></script><script>document.addEventListener('DOMContentLoaded',()=>loadLookup('brands',1));</script> }

@@ -1,0 +1,8 @@
+@model dynamic
+@if(Model.TotalCount > 0) {
+<div class="d-flex justify-content-between align-items-center pt-3"><small class="text-secondary">Page @Model.Page of @Model.TotalPages · @Model.TotalCount results</small><div class="btn-group btn-group-sm">
+<button class="btn btn-outline-secondary" onclick="loadLookup(document.getElementById('lookup-list').dataset.type, @(Model.Page-1))" @(Model.Page<=1?"disabled":"")>Previous</button>
+<button class="btn btn-outline-secondary" disabled>@Model.Page</button>
+<button class="btn btn-outline-secondary" onclick="loadLookup(document.getElementById('lookup-list').dataset.type, @(Model.Page+1))" @(Model.Page>=Model.TotalPages?"disabled":"")>Next</button>
+</div></div>
+}

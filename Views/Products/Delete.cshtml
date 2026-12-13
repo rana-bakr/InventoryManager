@@ -1,0 +1,6 @@
+@model Product
+@{ ViewData["Title"] = "Delete product"; }
+<div class="page-heading"><div><div class="eyebrow">CATALOG</div><h1>Delete product</h1></div></div>
+<div class="content-card form-card"><div class="alert alert-warning">Are you sure you want to delete <strong>@Model.Name</strong>?</div>
+<dl class="row"><dt class="col-sm-3">SKU</dt><dd class="col-sm-9">@Model.SKU</dd><dt class="col-sm-3">Stock</dt><dd class="col-sm-9">@Model.StockQuantity</dd></dl>
+<form asp-action="Delete" method="post"><input type="hidden" asp-for="Id" /><a asp-action="Index" class="btn btn-light">Cancel</a> <button class="btn btn-danger">Confirm delete</button></form></div>

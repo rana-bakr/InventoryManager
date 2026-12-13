@@ -1,0 +1,5 @@
+@model Supplier
+@{ ViewData["Title"] = "Supplier details"; }
+<div class="page-heading"><div><div class="eyebrow">PARTNERS</div><h1>Supplier details</h1></div><a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Edit supplier</a></div>
+<div class="content-card detail-card"><dl class="row"><dt class="col-sm-3">Name</dt><dd class="col-sm-9">@Model.Name</dd><dt class="col-sm-3">Email</dt><dd class="col-sm-9">@Model.Email</dd><dt class="col-sm-3">Phone</dt><dd class="col-sm-9">@(Model.Phone ?? "—")</dd><dt class="col-sm-3">Linked products</dt><dd class="col-sm-9">@Model.Products.Count</dd></dl>
+<a asp-controller="Products" asp-action="Index" asp-route-supplierId="@Model.Id" class="btn btn-outline-primary">View this supplier's products</a> <a asp-action="Index" class="btn btn-light">Back</a></div>

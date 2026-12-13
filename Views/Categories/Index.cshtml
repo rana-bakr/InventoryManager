@@ -1,0 +1,8 @@
+@{ ViewData["Title"] = "Categories"; }
+<div class="page-heading"><div><div class="eyebrow">CATALOG SETTINGS</div><h1>Categories</h1><p class="text-secondary">Manage categories without reloading the page.</p></div><button class="btn btn-primary" onclick="openLookupForm('categories', null, 'Create')">＋ Add categorie</button></div>
+<div class="content-card"><form class="d-none">@Html.AntiForgeryToken()</form>
+<form id="lookup-search" class="filter-bar" onsubmit="return searchLookup(event, 'categories')"><input id="lookup-query" class="form-control" placeholder="Search by name..." /><button class="btn btn-primary">Search</button><button type="button" class="btn btn-light" onclick="resetLookup('categories')">Reset</button></form>
+<div id="lookup-list" data-type="categories"><div class="text-secondary py-4 text-center">Loading...</div></div>
+</div>
+<div class="modal fade" id="lookupModal" tabindex="-1"><div class="modal-dialog"><div class="modal-content"><div id="lookup-modal-content"></div></div></div></div>
+@section Scripts { <script src="~/js/lookups.js"></script><script>document.addEventListener('DOMContentLoaded',()=>loadLookup('categories',1));</script> }

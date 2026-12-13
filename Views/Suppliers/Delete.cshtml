@@ -1,0 +1,5 @@
+@model Supplier
+@{ ViewData["Title"] = "Delete supplier"; }
+<div class="page-heading"><div><div class="eyebrow">PARTNERS</div><h1>Delete supplier</h1></div></div>
+<div class="content-card form-card"><div class="alert alert-warning">Are you sure you want to delete <strong>@Model.Name</strong>? Suppliers linked to products cannot be deleted.</div>
+<form asp-action="Delete" method="post"><input type="hidden" asp-for="Id" /><a asp-action="Index" class="btn btn-light">Cancel</a> <button class="btn btn-danger">Confirm delete</button></form></div>

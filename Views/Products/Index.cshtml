@@ -1,0 +1,16 @@
+@model PagedResult<Product>
+@{ ViewData["Title"] = "Products"; }
+<div class="page-heading"><div><div class="eyebrow">CATALOG</div><h1>Products</h1><p class="text-secondary">Manage your product catalog and stock levels.</p></div><a asp-action="Create" class="btn btn-primary">＋ Add product</a></div>
+<div class="content-card">
+<form method="get" class="filter-bar">
+<input class="form-control" name="search" value="@ViewBag.Search" placeholder="Search name or SKU..." />
+<select class="form-select" name="categoryId"><option value="">All categories</option>@foreach (var x in (SelectList)ViewBag.Categories) { <option value="@x.Value" selected="@(x.Selected ? "selected" : null)">@x.Text</option> }</select>
+<select class="form-select" name="supplierId"><option value="">All suppliers</option>@foreach (var x in (SelectList)ViewBag.Suppliers) { <option value="@x.Value" selected="@(x.Selected ? "selected" : null)">@x.Text</option> }</select>
+<button class="btn btn-primary">Search</button><a asp-action="Index" class="btn btn-light">Reset</a>
+</form>
+<div class="table-responsive"><table class="table align-middle"><thead><tr><th>PRODUCT</th><th>SKU</th><th>PRICE</th><th>STOCK</th><th>CATEGORY</th><th>BRAND</th><th>SUPPLIER</th><th></th></tr></thead><tbody>
+@if (!Model.Items.Any()) { <tr><td colspan="8" class="text-center py-5 text-secondary">No products found.</td></tr> }
+@foreach (var p in Model.Items) { <tr><td class="fw-semibold">@p.Name</td><td>@p.SKU</td><td>@p.Price.ToString("N2")</td><td>@p.StockQuantity <span class="badge @(p.StockQuantity == 0 ? "text-bg-danger" : p.StockQuantity <= 5 ? "text-bg-warning" : "text-bg-success")">@p.StockStatus</span></td><td>@p.Category?.Name</td><td>@p.Brand?.Name</td><td>@p.Supplier?.Name</td><td class="text-nowrap"><a asp-action="Details" asp-route-id="@p.Id">View</a> · <a asp-action="Edit" asp-route-id="@p.Id">Edit</a> · <a asp-action="Delete" asp-route-id="@p.Id">Delete</a></td></tr> }
+</tbody></table></div>
+<partial name="_Pager" model="Model" />
+</div>

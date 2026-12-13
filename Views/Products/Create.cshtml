@@ -1,0 +1,19 @@
+@model Product
+@{ ViewData["Title"] = "Add product"; }
+<div class="page-heading"><div><div class="eyebrow">CATALOG</div><h1>Add product</h1></div></div>
+<div class="content-card form-card">
+<form asp-action="Create" method="post">
+<div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+@if (Model.Id != 0) { <input type="hidden" asp-for="Id" /> }
+<div class="row g-3">
+<div class="col-md-6"><label asp-for="Name" class="form-label"></label><input asp-for="Name" class="form-control" /><span asp-validation-for="Name" class="text-danger"></span></div>
+<div class="col-md-6"><label asp-for="SKU" class="form-label"></label><input asp-for="SKU" class="form-control" /><span asp-validation-for="SKU" class="text-danger"></span></div>
+<div class="col-md-6"><label asp-for="Price" class="form-label"></label><input asp-for="Price" class="form-control" /><span asp-validation-for="Price" class="text-danger"></span></div>
+<div class="col-md-6"><label asp-for="StockQuantity" class="form-label"></label><input asp-for="StockQuantity" class="form-control" /><span asp-validation-for="StockQuantity" class="text-danger"></span></div>
+<div class="col-md-4"><label class="form-label">Category</label><select asp-for="CategoryId" asp-items="ViewBag.Categories" class="form-select"><option value="">Select category</option></select><span asp-validation-for="CategoryId" class="text-danger"></span></div>
+<div class="col-md-4"><label class="form-label">Brand</label><select asp-for="BrandId" asp-items="ViewBag.Brands" class="form-select"><option value="">Select brand</option></select><span asp-validation-for="BrandId" class="text-danger"></span></div>
+<div class="col-md-4"><label class="form-label">Supplier</label><select asp-for="SupplierId" asp-items="ViewBag.Suppliers" class="form-select"><option value="">Select supplier</option></select><span asp-validation-for="SupplierId" class="text-danger"></span></div>
+</div>
+<div class="form-actions"><a asp-action="Index" class="btn btn-light">Cancel</a><button class="btn btn-primary">Create</button></div>
+</form></div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

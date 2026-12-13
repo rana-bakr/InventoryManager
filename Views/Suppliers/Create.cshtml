@@ -1,0 +1,12 @@
+@model Supplier
+@{ ViewData["Title"] = "Add supplier"; }
+<div class="page-heading"><div><div class="eyebrow">PARTNERS</div><h1>Add supplier</h1></div></div>
+<div class="content-card form-card"><form asp-action="Create" method="post">
+<div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+@if(Model.Id != 0) { <input type="hidden" asp-for="Id" /> }
+<div class="mb-3"><label asp-for="Name" class="form-label"></label><input asp-for="Name" class="form-control" /><span asp-validation-for="Name" class="text-danger"></span></div>
+<div class="mb-3"><label asp-for="Email" class="form-label"></label><input asp-for="Email" class="form-control" /><span asp-validation-for="Email" class="text-danger"></span></div>
+<div class="mb-3"><label asp-for="Phone" class="form-label"></label><input asp-for="Phone" class="form-control" /><span asp-validation-for="Phone" class="text-danger"></span></div>
+<div class="form-actions"><a asp-action="Index" class="btn btn-light">Cancel</a><button class="btn btn-primary">Create</button></div>
+</form></div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

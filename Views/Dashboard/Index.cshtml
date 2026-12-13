@@ -1,0 +1,17 @@
+@model IEnumerable<Product>
+@{ ViewData["Title"] = "Dashboard"; }
+<div class="page-heading"><div><div class="eyebrow">OVERVIEW</div><h1>Dashboard</h1><p class="text-secondary">Here's what's happening with your inventory today.</p></div></div>
+<div class="row g-3 mb-4">
+    <div class="col-md-3"><div class="stat-card"><div class="stat-label">Total Products</div><div class="stat-value">@ViewBag.ProductCount</div><div class="stat-icon blue">▣</div></div></div>
+    <div class="col-md-3"><div class="stat-card"><div class="stat-label">Suppliers</div><div class="stat-value">@ViewBag.SupplierCount</div><div class="stat-icon purple">♧</div></div></div>
+    <div class="col-md-3"><div class="stat-card"><div class="stat-label">Categories</div><div class="stat-value">@ViewBag.CategoryCount</div><div class="stat-icon orange">▤</div></div></div>
+    <div class="col-md-3"><div class="stat-card"><div class="stat-label">Brands</div><div class="stat-value">@ViewBag.BrandCount</div><div class="stat-icon green">◇</div></div></div>
+</div>
+<div class="content-card">
+    <div class="card-heading"><div><h5>Low stock products</h5><p>Products with 5 or fewer units remaining</p></div><a asp-controller="Products" asp-action="Index" class="btn btn-outline-primary btn-sm">View products</a></div>
+    @if (!Model.Any()) { <div class="empty-state"> <div class="empty-icon">✓</div><h6>All stock levels are healthy</h6><p class="text-secondary mb-0">Every product has sufficient stock.</p></div> }
+    else {
+    <div class="table-responsive"><table class="table align-middle"><thead><tr><th>PRODUCT</th><th>SKU</th><th>QUANTITY</th><th></th></tr></thead><tbody>
+    @foreach (var p in Model) { <tr><td class="fw-semibold">@p.Name</td><td class="text-secondary">@p.SKU</td><td><span class="badge @(p.StockQuantity == 0 ? "text-bg-danger" : "text-bg-warning")">@p.StockQuantity</span></td><td class="text-end"><a asp-controller="Products" asp-action="Details" asp-route-id="@p.Id" class="btn btn-sm btn-light">Details →</a></td></tr> }
+    </tbody></table></div> }
+</div>
